@@ -1,217 +1,303 @@
 <!DOCTYPE HTML>
 <!--
-	Massively by HTML5 UP
+	Stellar by HTML5 UP
 	html5up.net | @ajlkn
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
 <html>
 	<head>
-		<title>Hochzeit_Fiker</title>
+		<title>S&S HZWE</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<!-- Hintergrund Bild -->
+		<style>
+			body, body.is-preload {
+				background: url("images/Titelbild2.jpg") center 55% / cover no-repeat fixed;
+			}
+			#intro .spotlight .image {
+				width: 22em;
+				height: 22em;
+			}
+
+			#intro .spotlight .image img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+		</style>
+		<style>
+			#countdown {
+				display: flex;
+				justify-content: center;
+				flex-wrap: wrap;
+				gap: 1.5em;
+				margin-bottom: 2em;
+				text-align: center;
+			}
+			#countdown span {
+				display: block;
+				font-size: 2em;
+				font-weight: bold;
+			}
+			.faq {
+			text-align: left;
+			}
+			.faq details {
+				border-bottom: 1px solid #ddd;
+			}
+			.faq summary {
+				cursor: pointer;
+				font-weight: bold;
+				padding: 1em 0;
+				list-style: none;
+			}
+			.faq summary::-webkit-details-marker {
+				display: none;
+			}
+			.faq summary::after {
+				content: "+";
+				float: right;
+				margin-left: 1em;
+			}
+			.faq details[open] summary::after {
+				content: "−";
+			}
+			.faq details p {
+				margin: 0 0 1em 0;
+			}
+		</style>
 	</head>
+	<script>
+		// Start der Feier: 23. Juli 2027, 17:00 Uhr (belgische Sommerzeit)
+		const ziel = new Date("2027-07-23T17:00:00+02:00").getTime();
+
+		function updateCountdown() {
+			const rest = ziel - Date.now();
+
+			if (rest <= 0) {
+				document.getElementById("countdown").textContent = "Es ist so weit! 🎉";
+				clearInterval(timer);
+				return;
+			}
+
+			document.getElementById("tage").textContent = Math.floor(rest / 86400000);
+			document.getElementById("stunden").textContent = Math.floor(rest / 3600000) % 24;
+			document.getElementById("minuten").textContent = Math.floor(rest / 60000) % 60;
+			document.getElementById("sekunden").textContent = Math.floor(rest / 1000) % 60;
+		}
+
+		const timer = setInterval(updateCountdown, 1000);
+		updateCountdown();
+	</script>
 	<body class="is-preload">
 
 		<!-- Wrapper -->
-			<div id="wrapper" class="fade-in">
-
-				<!-- Intro -->
-					<div id="intro">
-						<h1>Saskia & Sebastian<br />
-						Hochzeitswochenende</h1>
-						<p>A free, fully responsive HTML5 + CSS3 site template designed by <a href="https://twitter.com/ajlkn">@ajlkn</a> for <a href="https://html5up.net">HTML5 UP</a><br />
-						and released for free under the <a href="https://html5up.net/license">Creative Commons license</a>.</p>
-						<ul class="actions">
-							<li><a href="#header" class="button icon solid solo fa-arrow-down scrolly">Continue</a></li>
-						</ul>
-					</div>
+			<div id="wrapper">
 
 				<!-- Header -->
-					<header id="header">
-						<a href="index.html" class="logo">Massively</a>
+					<header id="header" class="alt">
+						<span class="logo"><img src="images/logo.jpennjnjng" alt="" /></span>
+						<h1>Saskia & Sebastian Hochzeitswochenende</h1>
+						<p>23-25. Juli 2027, Provinz Luxemburg, Belgien<br />
+						Wir freuen uns auf euch!</p>
 					</header>
 
 				<!-- Nav -->
 					<nav id="nav">
-						<ul class="links">
-							<li class="active"><a href="index.html">This is Massively</a></li>
-							<li><a href="generic.html">Generic Page</a></li>
-							<li><a href="elements.html">Elements Reference</a></li>
-							<li><a href="hochzeitstisch.html">Hochzeitstisch</a></li>
-						</ul>
-						<ul class="icons">
-							<li><a href="no link" target="_blank" class="icon solid fa-camera"><span class="label">Fotos hochladen</span></a></li>
+						<ul>
+							<li><a href="#intro" class="active">Allgemeines</a></li>
+							<li><a href="#first">FAQ</a></li>
+							<li><a href="#second">Tagesablauf</a></li>
+							<li><a href="#cta">Geschenke und Wünsche</a></li>
 						</ul>
 					</nav>
 
 				<!-- Main -->
 					<div id="main">
 
-						<!-- Featured Post -->
-							<article class="post featured">
+						<!-- Allgemeines -->
+							<section id="intro" class="main">
+								<div class="spotlight">
+									<div class="content">
+										<header class="major">
+											<h2>Allgemeines</h2>
+										</header>
+										<div id="countdown">
+											<div><span id="tage">0</span>Tage</div>
+											<div><span id="stunden">0</span>Stunden</div>
+											<div><span id="minuten">0</span>Minuten</div>
+											<div><span id="sekunden">0</span>Sekunden</div>
+										</div>
+										<p>Wir wollen mit euch das Wochenende vom 23.-25.07.2027 verbringen.<br />
+										Gerne könnt ihr Freitags ab 17 Uhr anreisen.<br />
+											Adresse: Chiny, Provinz Luxemburg, Belgien<br />
+												Die genaue Adresse werden wir euch hier noch kurz vorher mitteilen.<br />
+												<br />
+												<strong>Rückmeldung:</strong> Aktuell gehen wir davon aus, dass alle kommen werden. Wenn sich doch nochmal
+												bei euch etwas ändert, gebt uns bitte bis Ende Januar Bescheid.
+										</p>
+									</div>
+									<span class="image"><img src="images/haus.jpeg" alt="" /></span>
+								</div>
+							</section>
+
+						<!-- FAQ -->
+							<section id="first" class="main">
 								<header class="major">
-									<span class="date">April 25, 2017</span>
-									<h2><a href="#">And this is a<br />
-									massive headline</a></h2>
-									<p>Aenean ornare velit lacus varius enim ullamcorper proin aliquam<br />
-									facilisis ante sed etiam magna interdum congue. Lorem ipsum dolor<br />
-									amet nullam sed etiam veroeros.</p>
+									<h2>FAQ</h2>
 								</header>
-								<a href="#" class="image main"><img src="images/pic01.jpg" alt="" /></a>
+
+								<div class="faq">
+									<details>
+										<summary>Muss ich etwas zu Essen mitbringen?</summary>
+										<p>Für Essen wird das ganze Wochenende gesorgt sein. Wir werden sicherlich aber den einen oder die andere anfragen, ob ihr etwas mitbringen könnt.</p>
+									</details>
+
+									<details>
+										<summary>Kann man euch noch helfen?</summary>
+										<p>Wir würden uns sehr freuen, wenn ihr Lust habt, uns bei der Organisation etwas zu helfen. 
+											Wahrscheinlich kommen wir schon vorab auf einige zu und würden euch um Hilfe bitten.</p>
+									</details>
+
+									<details>
+										<summary>Gibt es etwas vor Ort zu beachten?</summary>
+										<p>Wir sind das ganze Wochenende dort und es wird keine Kellner:in etc. geben: Also helft uns gerne dabei etwas Ordnung zu halten.</p>
+									</details>
+
+									<details>
+										<summary>Was muss ich mitbringen?</summary>
+										<p>Das was ihr an einem Wochenende/ zur einer Hochzeit üblicherweise mitnehmt. Handtücher (Dusche + Hand) sind mitzubringen. 
+											Bettwäsche ist vor Ort. Dazu wenn ihr mögt: Badeklamotten, Saunahandtücher und </p>
+									</details>
+
+									<details>
+										<summary>Wie ist die Schlafsituation?</summary>
+										<p>Es gibt 2er- bis 4er-Zimmer. Wir werden die Zimmer vorher zuteilen und ihr werdet eins zugewiesen bekommen. 
+											Wir werden uns vorab bei den Personen melden, die sich dann ein Zimmer teilen müssten, und fragen, ob das für euch okay ist.</p>
+									</details>
+
+									<details>
+										<summary>Wo genau ist die Unterkunft?</summary>
+										<p>Wir würden dies gerne relativ lange geheim halten, damit keiner das Haus googelt. Das Haus steht in Jamoigne, 6810 Chiny, Belgien. 
+											Die genaue Adresse werden wir noch kurz vorher hier bekanntgeben.</p>
+									</details>
+
+									<details>
+										<summary>Gibt es einen Dresscode?</summary>
+										<p>Da die Hochzeit im Hochsommer stattfinden wird und wir hohe Temperaturen erwarten, dürft ihr euch gerne sehr sommerlich kleiden. Das heißt:</p>
+										<ul>
+											<li>Wir erwarten von niemandem, dass ihr feste Schuhe tragt. Birkenstocks sind zum Beispiel mehr als in Ordnung.</li>
+											<li>Sackos werden sowieso direkt ausgezogen, also lasst diese gerne direkt zu Hause.</li>
+											<li>Wenn euch schnell am Hals warm wird, lasst auch gerne direkt Krawatte und Fliege aus.</li>
+										</ul>
+										<p>Um später schönere Fotos zu haben, haben wir trotzem ein Farbmotto uns überlegt, in dem wir uns kleiden wollen und auch sonst dekorieren. Wir erwarten nicht, dass ihr
+											euch extra Klamotten für die Hochzeit kauft, wenn ihr die Möglichkeit habt, freuen wir uns aber wenn ihr die folgenden Farbakzente aufnehmt:
+										</p>
+										<img src="images/colors.png" alt="Unser Farbmotto"
+											style="display: block; max-width: 100%; height: auto; margin: 0 auto 2em auto;" />
+									</details>
+
+									<details>
+										<summary>Was kann man in der freien Zeit dort machen?</summary>
+										<p>Vor der Trauung oder am Sonntag dürft ihr gerne noch die Annehmlichkeiten des Hauses nutzen, dazu gehören Whirlpool, Sauna, Pool, 
+											Riesenschach, viele Spiele im Garten, Billard, Kicker ... Also es wird schon keine Langeweile aufkommen :)</p>
+									</details>
+
+									<details>
+										<summary>Gibt es Angebote für Kinder?</summary>
+										<p>Das Haus bietet Trampolin, Spielplatz, Schaukel und reichlich Platz im Garten zum Spielen. 
+											Reisebetten gibt es nicht im Haus.</p>
+									</details>
+
+									<details>
+										<summary>Darf ich ein Haustier mitbringen?</summary>
+										<p>Die Vermieterin hat jegliche Tiere strengstens verboten und daran wollen wir uns auch halten.</p>
+									</details>
+
+									<details>
+										<summary>Kann ich mich ins Programm einbringen?</summary>
+										<p>Wir würden uns sehr freuen, wenn ihr euch proaktiv einbringen möchtet. Wenn wir nicht mitbekommen sollen, was ihr plant, 
+											dann meldet euch gerne bei Flo und Lisann, die die Organisation des Tagesablaufes übernehmen. Die beiden sind aber noch auf Weltreise, 
+											also erwartet konkretere Planungen nicht vor März. Kontakt: 0157 856 279 21 (per Whatsapp oder Signal)</p>
+									</details>
+
+								</div>
+							</section>
+
+						<!-- Tagesablauf -->
+							<section id="second" class="main">
+								<header class="major">
+									<h2>Tagesablauf</h2>
+									<p>Den genauen Tagesablauf werden wir erst später festlegen. Wahrscheinlich im März/April. Zur groben Orientierung schon mal eine Übersicht:</p>
+								</header>
+
+								<div class="table-wrapper">
+									<table>
+										<thead>
+											<tr>
+												<th>Grobablauf</th>
+												<th>Freitag</th>
+												<th>Samstag</th>
+												<th>Sonntag</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td><strong>Morgens</strong></td>
+												<td></td>
+												<td>Frühstück und Freizeit</td>
+												<td>Frühstück</td>
+											</tr>
+											<tr>
+												<td><strong>Mittags</strong></td>
+												<td></td>
+												<td>Trauung</td>
+												<td>Aufräumen</td>
+											</tr>
+											<tr>
+												<td><strong>Nachmittags</strong></td>
+												<td>Ankunft ab 17 Uhr</td>
+												<td>Sektempfang<br />Fotos<br /> Kuchen und Spiele</td>
+												<td>Entspannen</td>
+											</tr>
+											<tr>
+												<td><strong>Abends</strong></td>
+												<td>Aufbau und Essen</td>
+												<td>Essen<br />Party</td>
+												<td>Abreise bis 18 Uhr</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</section>
+
+						<!-- Geschenke und Wünsche -->
+							<section id="cta" class="main">
+								<header class="major">
+									<h2>Geschenke und Wünsche</h2>
+									<p>Wir wünschen uns primär Geld. Da wir selber kein Geld mehr bei einer Bank einzahlen können, würden wir uns über einen digitalen Beitrag freuen. Wenn ihr trotzdem gerne nicht mit leeren Händen kommen wollt, haben wir eine Liste erstellt mit Sachen, die uns gerade noch fehlen.</p>
+								</header>
+
+								<h3><strong>Geschenkeliste</strong></h3>
+								<p>Einfach in die Liste hinter einem Wunsch eintragen. Wir werden die Liste noch weiter aktualisieren. Passwort bekommt ihr separat.</p>
 								<ul class="actions special">
-									<li><a href="#" class="button large">Full Story</a></li>
+									<li><a class="button disabled">Eintragen</a></li>
+									<!--<li><a href="https://docs.google.com/spreadsheets/d/1bSzO8Rv29tg0vTqhjKTb8_4ambrGH0Ry_CH1k_iVg64/edit?usp=sharing" class="button primary" target="_blank" rel="noopener">Eintragen</a></li>
+									-->
 								</ul>
-							</article>
 
-						<!-- Posts -->
-							<section class="posts">
-								<article>
-									<header>
-										<span class="date">April 24, 2017</span>
-										<h2><a href="#">Sed magna<br />
-										ipsum faucibus</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/pic02.jpg" alt="" /></a>
-									<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>
-									<ul class="actions special">
-										<li><a href="#" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">April 22, 2017</span>
-										<h2><a href="#">Primis eget<br />
-										imperdiet lorem</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/pic03.jpg" alt="" /></a>
-									<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>
-									<ul class="actions special">
-										<li><a href="#" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">April 18, 2017</span>
-										<h2><a href="#">Ante mattis<br />
-										interdum dolor</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/pic04.jpg" alt="" /></a>
-									<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>
-									<ul class="actions special">
-										<li><a href="#" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">April 14, 2017</span>
-										<h2><a href="#">Tempus sed<br />
-										nulla imperdiet</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/pic05.jpg" alt="" /></a>
-									<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>
-									<ul class="actions special">
-										<li><a href="#" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">April 11, 2017</span>
-										<h2><a href="#">Odio magna<br />
-										sed consectetur</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/pic06.jpg" alt="" /></a>
-									<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>
-									<ul class="actions special">
-										<li><a href="#" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">April 7, 2017</span>
-										<h2><a href="#">Augue lorem<br />
-										primis vestibulum</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/pic07.jpg" alt="" /></a>
-									<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>
-									<ul class="actions special">
-										<li><a href="#" class="button">Full Story</a></li>
-									</ul>
-								</article>
+								<h3><strong>Pool zum Geldsammeln</strong></h3>
+								<p>PayPal-Pool-Links gehen erst ein paar Monate vorher, daher wird der Link folgen. Wenn jemand noch eine Alternative kennt, meldet euch gerne.</p>
+								<ul class="actions special">
+									<li><a class="button disabled">Eintragen</a></li>
+								</ul>
 							</section>
-
-
-						<!-- Footer -->
-							<footer>
-								<div class="pagination">
-									<!--<a href="#" class="previous">Prev</a>-->
-									<a href="#" class="page active">1</a>
-									<a href="#" class="page">2</a>
-									<a href="#" class="page">3</a>
-									<span class="extra">&hellip;</span>
-									<a href="#" class="page">8</a>
-									<a href="#" class="page">9</a>
-									<a href="#" class="page">10</a>
-									<a href="#" class="next">Next</a>
-								</div>
-							</footer>
 
 					</div>
 
-				<!-- Footer -->
-					<footer id="footer">
-						<section>
-							<form method="post" action="#">
-								<div class="fields">
-									<div class="field">
-										<label for="name">Name</label>
-										<input type="text" name="name" id="name" />
-									</div>
-									<div class="field">
-										<label for="email">Email</label>
-										<input type="text" name="email" id="email" />
-									</div>
-									<div class="field">
-										<label for="message">Message</label>
-										<textarea name="message" id="message" rows="3"></textarea>
-									</div>
-								</div>
-								<ul class="actions">
-									<li><input type="submit" value="Send Message" /></li>
-								</ul>
-							</form>
-						</section>
-						<section class="split contact">
-							<section class="alt">
-								<h3>Address</h3>
-								<p>1234 Somewhere Road #87257<br />
-								Nashville, TN 00000-0000</p>
-							</section>
-							<section>
-								<h3>Phone</h3>
-								<p><a href="#">(000) 000-0000</a></p>
-							</section>
-							<section>
-								<h3>Email</h3>
-								<p><a href="#">info@untitled.tld</a></p>
-							</section>
-							<section>
-								<h3>Social</h3>
-								<ul class="icons alt">
-									<li><a href="#" class="icon brands alt fa-twitter"><span class="label">Twitter</span></a></li>
-									<li><a href="#" class="icon brands alt fa-facebook-f"><span class="label">Facebook</span></a></li>
-									<li><a href="#" class="icon brands alt fa-instagram"><span class="label">Instagram</span></a></li>
-									<li><a href="#" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
-								</ul>
-							</section>
-						</section>
-					</footer>
 
-				<!-- Copyright -->
-					<div id="copyright">
-						<ul><li>&copy; Untitled</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul>
-					</div>
 
 			</div>
 
